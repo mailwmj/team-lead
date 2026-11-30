@@ -20,13 +20,13 @@ A review or verification card is the fixed body below plus at most 10 lines of i
 [Read] The card under review and its acceptance, the project lesson file at `origin/main`, then the diff at the named hash. Leave the implementer's report unread.
 [Reviewer] Judge the diff against the card's scope and acceptance (including any change to existing tests, baselines, allowlists or CI/lint/hook config against the card's scope list); check the lesson items whose trigger matches the diff; on UI cards, look at the screenshots.
 [Verifier] Write probes from the card's claims before reading the implementer's tests; run them on the named hash or merge branch; on UI cards, capture and look at screenshots.
-[Grade] Blocking: hits the project's blocking list, breaks the card's claim or scope (including loosening an unlisted existing check), or breaks an existing test or contract, each with a trigger path, file:line and failing output. Everything else is a suggestion; tag it `pre-existing` when it reproduces on `origin/main`.
+[Grade] Blocking: hits the project's blocking list, breaks the card's claim or scope (including its code-form rules, and loosening an unlisted existing check), or breaks an existing test or contract, each with a trigger path, file:line and failing output. Everything else is a suggestion; tag it `pre-existing` when it reproduces on `origin/main`.
 [Delivery] First word APPROVE or BLOCK (NEEDS-INPUT or STUCK when it cannot judge); the judged hash; one line `lessons: N matched, …` (item-by-item notes in the report file); one line per blocking item, then `pre-existing` and suggestions; detail to the report file DISPATCH names.
 ```
 
 ## Blocking vs suggestion
 
-- Blocking: only issues that hit the project's DISPATCH blocking list, violate the card's stated claim or scope (including loosening an unlisted existing test, baseline, allowlist or CI/lint/hook check), or break an existing test or contract, and only with a concrete trigger path (inputs, state or failing check).
+- Blocking: only issues that hit the project's DISPATCH blocking list, violate the card's stated claim or scope (including the card's code-form rules, broken by new code only; the same pattern in untouched code is a suggestion; and loosening an unlisted existing test, baseline, allowlist or CI/lint/hook check), or break an existing test or contract, and only with a concrete trigger path (inputs, state or failing check).
 - Everything else, including out-of-scope edge variants (with reproduction), is a suggestion: re-grade over-scoped findings and record them in the tracker's carried suggestions; they do not hold the merge. Findings tagged `pre-existing` (reproduced on `origin/main`) still do not block, but go into the tracker as standalone bugs rather than carried suggestions.
 - Review thinking level: high by default; the highest level only for files the project marks sensitive.
 

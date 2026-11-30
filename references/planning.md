@@ -10,7 +10,7 @@ Rate the piece of work for its planning and each card for its checks; the highes
 |---|---|---|---|
 | Simple | one card on an existing pattern; no new interface or dependency | write the card | implementer self-verifies with evidence from the final artefact; code review only in DISPATCH sensitive areas; docs get no extra check |
 | Medium | several cards, or a new interface inside known technology | [plan](#the-plan) → [plan review](#plan-review) | read-only code review by a strong model |
-| Complex | any one-way door; unknown platform or library behaviour; concurrency, state machines, cross-module contracts; runtime state shared across cards (scroll, focus, navigation); gestures and frame timing; phase gates | [research](#research) → plan, plus [dual planning](#dual-planning) on a direction fork → plan review; spike cards for the unknowns land first | code review and independent probe verification, dispatched in parallel on the same commit |
+| Complex | any one-way door; unknown platform or library behaviour; concurrency, state machines, cross-module contracts; secrets, auth or session handling; runtime state shared across cards (scroll, focus, navigation); gestures and frame timing; phase gates | [research](#research) → plan, plus [dual planning](#dual-planning) on a direction fork → plan review; spike cards for the unknowns land first | code review and independent probe verification, dispatched in parallel on the same commit |
 
 A **one-way door** is a choice costly to undo: data model, module boundaries, public interfaces, persistence formats, a new dependency.
 
